@@ -1,16 +1,22 @@
 import requests
+import os
 from pymongo import MongoClient
 
+from product_db import client
+
 #connecct to mongo db
-client=MongoClient("mongodb://localhost:27017/")
+MONGO_URI=os.getenv("MONGO_URI")
+API_URL=os.getenv("API_URL")
+
+client=MongoClient(MONGO_URI)
 
 db=client["UAE_ProductDB"]
 
 products_collections=db["products"]
 
-api_url="https://fakestoreapi.com/products"
 
-response=requests.get(api_url)
+
+response=requests.get(API_URL)
 
 if response.status_code==200:
     products_data=response.json()
